@@ -4,20 +4,11 @@
 
 @layer base {
   body {
-    @apply bg-[#06090F] text-slate-100 selection:bg-cyan-500/20 selection:text-cyan-300;
+    @apply bg-[#0b0d12] text-slate-100 selection:bg-teal-300/30 selection:text-white;
   }
 }
 
 /* Tabular numbers for scores */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-}
-
-/* Subtle border transitions and clean command center styles */
-.command-border {
-  border: 1px solid #1E293B;
-}
-
-.command-border-hover:hover {
-  border-color: #334155;
 }
