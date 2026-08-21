@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" class="dark bg-[#06090F] text-slate-100 antialiased selection:bg-cyan-500/20 selection:text-cyan-300">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/icon-192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="VERA — AI-powered fraud & impersonation early-warning tool for retail investors. Before You Invest, Let VERA Test." />
+    <meta name="theme-color" content="#06090F" />
+    <title>VERA — AI Fraud & Impersonation Early-Warning System</title>
+    
+    <!-- Modern Typography: Plus Jakarta Sans, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Fallback Tailwind CSS for direct browser execution -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                950: '#06090F',
+                900: '#0B0F19',
+                850: '#0F1626',
+                800: '#131D31',
+                750: '#1A2640',
+                700: '#1E293B',
+                600: '#334155',
+                500: '#475569',
+                400: '#64748B',
+                300: '#94A3B8',
+                200: '#CBD5E1',
+                100: '#E2E8F0',
+                50: '#F8FAFC'
+              },
+              risk: {
+                low: '#10B981',
+                'low-bg': 'rgba(16, 185, 129, 0.12)',
+                'low-border': 'rgba(16, 185, 129, 0.3)',
+                medium: '#F59E0B',
+                'medium-bg': 'rgba(245, 158, 11, 0.12)',
+                'medium-border': 'rgba(245, 158, 11, 0.3)',
+                high: '#EF4444',
+                'high-bg': 'rgba(239, 68, 68, 0.12)',
+                'high-border': 'rgba(239, 68, 68, 0.3)',
+                critical: '#DC2626',
+                'critical-bg': 'rgba(220, 38, 38, 0.16)',
+                'critical-border': 'rgba(220, 38, 38, 0.4)'
+              }
+            },
+            fontFamily: {
+              sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Custom scrollbar and Bloomberg styling utilities */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #06090F;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1E293B;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #334155;
+      }
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+      @keyframes pulse-subtle {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.6; }
+      }
+      .animate-pulse-subtle {
+        animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+    </style>
+  </head>
+  <body class="bg-navy-950 text-slate-100 min-h-screen font-sans flex flex-col antialiased overflow-x-hidden">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
