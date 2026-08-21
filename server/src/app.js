@@ -8,14 +8,16 @@
 
 require('dotenv').config();
 
-const express      = require('express');
-const cors         = require('cors');
+const express = require('express');
+const cors = require('cors');
 
-const healthRoute   = require('./routes/health');
-const analyzeRoute  = require('./routes/analyze');
+const healthRoute = require('./routes/health');
+const analyzeRoute = require('./routes/analyze');
 const analysesRoute = require('./routes/analyses');
-const demoRoute     = require('./routes/demo');
-const errorHandler  = require('./middleware/errorHandler');
+const demoRoute = require('./routes/demo');
+const datasetsRoute = require('./routes/datasets');
+
+const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 
@@ -28,7 +30,10 @@ app.use(
   cors({
     origin: (origin, cb) => {
       // Allow requests with no origin (curl, Postman, etc.)
-      if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+      if (!origin || allowedOrigins.includes(origin)) {
+        return cb(null, true);
+      }
+
       cb(new Error(`CORS: origin ${origin} not allowed`));
     },
     methods: ['GET', 'POST', 'OPTIONS'],
@@ -41,16 +46,19 @@ app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: false, limit: '1mb' }));
 
 // ── Routes ────────────────────────────────────────────────────────────────────
-app.use('/api/health',   healthRoute);
-app.use('/api/analyze',  analyzeRoute);
+app.use('/api/health', healthRoute);
+app.use('/api/analyze', analyzeRoute);
 app.use('/api/analyses', analysesRoute);
-app.use('/api/demo',     demoRoute);
+app.use('/api/demo', demoRoute);
+app.use('/api/datasets', datasetsRoute);
 
 // 404 catch-all
 app.use((_req, res) => {
   res.status(404).json({
     success: false,
-    error:   { message: 'Route not found.' },
+    error: {
+      message: 'Route not found.',
+    },
   });
 });
 
