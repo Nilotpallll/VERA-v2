@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS risk_findings (
   severity          VARCHAR(10) NOT NULL CHECK (severity IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')),
   title             TEXT        NOT NULL,
   description       TEXT        NOT NULL,
+  reason_code       VARCHAR(64),
   score_contribution NUMERIC(5,2) NOT NULL DEFAULT 0,
   created_at        TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -44,3 +45,6 @@ CREATE INDEX IF NOT EXISTS idx_analyses_created_at     ON analyses(created_at DE
 CREATE INDEX IF NOT EXISTS idx_analyses_analysis_type  ON analyses(analysis_type);
 CREATE INDEX IF NOT EXISTS idx_analyses_risk_level     ON analyses(risk_level);
 CREATE INDEX IF NOT EXISTS idx_risk_findings_analysis  ON risk_findings(analysis_id);
+
+ALTER TABLE risk_findings
+  ADD COLUMN IF NOT EXISTS reason_code VARCHAR(64);

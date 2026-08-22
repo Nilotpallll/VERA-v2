@@ -14,6 +14,7 @@ const fusion          = require('../services/riskFusionEngine');
 const repo            = require('../repositories/analysisRepository');
 const { formatAnalysisResponse } = require('../utils/responseFormatter');
 const { AppError } = require('../utils/errors');
+const sebiMapper = require('../services/sebiGuidelineMapper');
 
 // ── Validation helpers ────────────────────────────────────────────────────────
 
@@ -43,7 +44,12 @@ function validateUrl(url) {
   if (trimmed.length > 2048) {
     throw new AppError('url must not exceed 2 048 characters.', 400);
   }
-  return trimmed;
+  try {
+    const parsed = new URL(trimmed.startsWith('http') ? trimmed : `https://${trimmed}`);
+    return parsed.toString();
+  } catch {
+    throw new AppError('url must be a valid HTTP/HTTPS URL.', 400);
+  }
 }
 
 // ── Handlers ─────────────────────────────────────────────────────────────────
@@ -63,6 +69,13 @@ async function analyzeMessage(req, res, next) {
     );
 
     const recommendation = fusion.generateRecommendation(riskLevel, 'MESSAGE');
+    const explainability = sebiMapper.buildExplainability({
+      riskLevel,
+      overallScore,
+      analysisType: 'MESSAGE',
+      findings,
+      modality: 'msg',
+    });
 
     const analysisId = await repo.createAnalysis(
       {
@@ -73,7 +86,7 @@ async function analyzeMessage(req, res, next) {
         risk_level:           riskLevel,
         analysis_provider:    'MVP_RULE_ENGINE',
       },
-      findings
+      explainability.findings
     );
 
     const record = await repo.getAnalysisById(analysisId);
@@ -84,6 +97,7 @@ async function analyzeMessage(req, res, next) {
         overallScore,
         riskLevel,
         recommendation,
+        explainability,
       })
     );
   } catch (err) {
@@ -107,6 +121,13 @@ async function analyzePlatform(req, res, next) {
     );
 
     const recommendation = fusion.generateRecommendation(riskLevel, 'PLATFORM');
+    const explainability = sebiMapper.buildExplainability({
+      riskLevel,
+      overallScore,
+      analysisType: 'PLATFORM',
+      findings,
+      modality: 'msg',
+    });
 
     const analysisId = await repo.createAnalysis(
       {
@@ -117,7 +138,7 @@ async function analyzePlatform(req, res, next) {
         risk_level:        riskLevel,
         analysis_provider: 'MVP_RULE_ENGINE',
       },
-      findings
+      explainability.findings
     );
 
     const record = await repo.getAnalysisById(analysisId);
@@ -128,6 +149,7 @@ async function analyzePlatform(req, res, next) {
         overallScore,
         riskLevel,
         recommendation,
+        explainability,
       })
     );
   } catch (err) {
@@ -144,7 +166,7 @@ async function analyzeMedia(req, res, next) {
       throw new AppError('A media file is required (field name: file).', 400);
     }
 
-    const { deepfakeScore, analysisProvider, findings } =
+    const { deepfakeScore, analysisProvider, findings, modality } =
       await deepfakeService.analyzeMedia(req.file);
 
     const { overallScore, riskLevel } = fusion.calculateOverallRisk(
@@ -153,6 +175,13 @@ async function analyzeMedia(req, res, next) {
     );
 
     const recommendation = fusion.generateRecommendation(riskLevel, 'MEDIA');
+    const explainability = sebiMapper.buildExplainability({
+      riskLevel,
+      overallScore,
+      analysisType: 'MEDIA',
+      findings,
+      modality,
+    });
 
     const analysisId = await repo.createAnalysis(
       {
@@ -163,7 +192,7 @@ async function analyzeMedia(req, res, next) {
         risk_level:        riskLevel,
         analysis_provider: analysisProvider,
       },
-      findings
+      explainability.findings
     );
 
     const record = await repo.getAnalysisById(analysisId);
@@ -174,6 +203,7 @@ async function analyzeMedia(req, res, next) {
         overallScore,
         riskLevel,
         recommendation,
+        explainability,
       })
     );
   } catch (err) {
@@ -228,6 +258,16 @@ async function getAnalysis(req, res, next) {
     const riskLevel          = record.risk_level;
 
     const recommendation = fusion.generateRecommendation(riskLevel, record.analysis_type);
+    const explainability = sebiMapper.buildExplainability({
+      riskLevel,
+      overallScore,
+      analysisType: record.analysis_type,
+      findings: (record.findings || []).map((f) => ({
+        ...f,
+        reasonCode: f.reason_code || f.reasonCode,
+        scoreContribution: Number(f.score_contribution ?? f.scoreContribution ?? 0),
+      })),
+    });
 
     return res.json(
       formatAnalysisResponse(record, {
@@ -237,6 +277,7 @@ async function getAnalysis(req, res, next) {
         overallScore,
         riskLevel,
         recommendation,
+        explainability,
       })
     );
   } catch (err) {

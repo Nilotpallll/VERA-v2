@@ -1,0 +1,190 @@
+{
+  "default": {
+    "guidelines": [
+      {
+        "id": "SEBI-GEN-01",
+        "title": "General investor caution",
+        "reference": "https://www.sebi.gov.in/investors.html",
+        "explanation": "Unverified investment communication should be independently validated before any transaction."
+      }
+    ]
+  },
+  "reasonCodeMappings": {
+    "GUARANTEED_RETURNS": {
+      "summary": "Guaranteed or risk-free return claim detected.",
+      "guidelines": [
+        {
+          "id": "SEBI-IA-1",
+          "title": "No assured returns in advisory communication",
+          "reference": "https://www.sebi.gov.in/sebi_data/attachdocs/1454574471575.pdf",
+          "explanation": "Investment advisers must not promise assured or risk-free returns."
+        }
+      ]
+    },
+    "UNREALISTIC_RETURNS": {
+      "summary": "Unrealistic high-return claim detected.",
+      "guidelines": [
+        {
+          "id": "SEBI-IA-2",
+          "title": "Fair and non-misleading representations",
+          "reference": "https://www.sebi.gov.in/legal/regulations/jan-2014/securities-and-exchange-board-of-india-investment-advisers-regulations-2013-last-amended-on-january-16-2023-_34496.html",
+          "explanation": "Promotional communications must avoid misleading performance projections."
+        }
+      ]
+    },
+    "URGENCY": {
+      "summary": "Urgency language intended to bypass investor due diligence.",
+      "guidelines": [
+        {
+          "id": "SEBI-INV-1",
+          "title": "Investor due diligence and caution",
+          "reference": "https://www.sebi.gov.in/investor-alerts.html",
+          "explanation": "Investors should avoid pressure-based solicitation and verify authenticity first."
+        }
+      ]
+    },
+    "SCARCITY": {
+      "summary": "Artificial scarcity/limited-slot claim detected.",
+      "guidelines": [
+        {
+          "id": "SEBI-INV-2",
+          "title": "Caution against unsolicited schemes",
+          "reference": "https://www.sebi.gov.in/investor-alerts.html",
+          "explanation": "Unsolicited offers that force quick decisions are common fraud patterns."
+        }
+      ]
+    },
+    "ADVISOR_IMPERSONATION": {
+      "summary": "Possible misuse of SEBI/advisor registration claims.",
+      "guidelines": [
+        {
+          "id": "SEBI-IA-3",
+          "title": "Verify adviser registration before engagement",
+          "reference": "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=13",
+          "explanation": "Registration claims should be verified on official SEBI records."
+        }
+      ]
+    },
+    "PAYMENT_REQUEST": {
+      "summary": "Direct transfer request detected.",
+      "guidelines": [
+        {
+          "id": "SEBI-INV-3",
+          "title": "Do not transfer funds on unverifiable advice",
+          "reference": "https://www.sebi.gov.in/investors.html",
+          "explanation": "Investors should avoid direct transfers to unknown entities and verify first."
+        }
+      ]
+    },
+    "INVESTMENT_SOLICITATION": {
+      "summary": "Unsolicited investment solicitation detected.",
+      "guidelines": [
+        {
+          "id": "SEBI-INV-4",
+          "title": "Caution for unsolicited investment calls/messages",
+          "reference": "https://www.sebi.gov.in/investor-alerts.html",
+          "explanation": "Unsolicited communication can indicate unauthorized advisory activity."
+        }
+      ]
+    },
+    "APP_DOWNLOAD": {
+      "summary": "Unverified app/link redirection detected.",
+      "guidelines": [
+        {
+          "id": "SEBI-CYB-1",
+          "title": "Beware of fraudulent investment apps",
+          "reference": "https://www.sebi.gov.in/investor-alerts.html",
+          "explanation": "Investors should avoid unknown apps or links claiming financial gains."
+        }
+      ]
+    },
+    "PLATFORM_KEYWORD_CLUSTER": {
+      "summary": "URL contains suspicious keyword cluster.",
+      "guidelines": [
+        {
+          "id": "SEBI-PLT-1",
+          "title": "Unverified platform risk indicator",
+          "reference": "https://www.sebi.gov.in/investor-alerts.html",
+          "explanation": "Unverified domains imitating investment brands should be treated as high risk."
+        }
+      ]
+    },
+    "PLATFORM_SUSPICIOUS_TLD": {
+      "summary": "Suspicious domain extension detected.",
+      "guidelines": [
+        {
+          "id": "SEBI-PLT-2",
+          "title": "Validate platform identity before investing",
+          "reference": "https://www.sebi.gov.in/investors.html",
+          "explanation": "Unknown or deceptive domains are commonly used in impersonation fraud."
+        }
+      ]
+    },
+    "PLATFORM_EXCESSIVE_HYPHENS": {
+      "summary": "Domain morphology indicates spoofing risk.",
+      "guidelines": [
+        {
+          "id": "SEBI-PLT-3",
+          "title": "Check domain legitimacy",
+          "reference": "https://www.sebi.gov.in/investor-alerts.html",
+          "explanation": "Typosquatting and brand-mimicking domains can be fraudulent."
+        }
+      ]
+    },
+    "PLATFORM_COMPANY_MISMATCH": {
+      "summary": "Claimed entity mismatch with submitted domain.",
+      "guidelines": [
+        {
+          "id": "SEBI-PLT-4",
+          "title": "Cross-verify entity and registration details",
+          "reference": "https://www.sebi.gov.in/investors.html",
+          "explanation": "Entity identity mismatch is a major red flag in financial scams."
+        }
+      ]
+    },
+    "PLATFORM_NUMERIC_SUBDOMAIN": {
+      "summary": "Numeric subdomain pattern detected.",
+      "guidelines": [
+        {
+          "id": "SEBI-PLT-5",
+          "title": "Use caution with suspicious infrastructure",
+          "reference": "https://www.sebi.gov.in/investor-alerts.html",
+          "explanation": "Disposable scam domains often use machine-generated subdomains."
+        }
+      ]
+    },
+    "EFFNET_HIGH_SYNTHETIC_SIGNAL": {
+      "summary": "EfficientNet-based media classifier indicates high synthetic manipulation risk.",
+      "guidelines": [
+        {
+          "id": "SEBI-MEDIA-1",
+          "title": "Do not act on unverified promotional media",
+          "reference": "https://www.sebi.gov.in/investor-alerts.html",
+          "explanation": "AI-generated promotional media can be used to induce fraudulent investments."
+        }
+      ]
+    },
+    "EFFNET_FRAME_ARTIFACTS": {
+      "summary": "Frame-level artifacts consistent with manipulated content.",
+      "guidelines": [
+        {
+          "id": "SEBI-MEDIA-2",
+          "title": "Verify source authenticity of financial media",
+          "reference": "https://www.sebi.gov.in/investors.html",
+          "explanation": "Altered videos/images should be cross-verified with official channels."
+        }
+      ]
+    },
+    "SIMULATED_ANALYSIS_NOTE": {
+      "summary": "Result produced by simulation fallback mode.",
+      "guidelines": [
+        {
+          "id": "SEBI-GEN-01",
+          "title": "General investor caution",
+          "reference": "https://www.sebi.gov.in/investors.html",
+          "explanation": "Treat this output as supportive signal and perform independent verification."
+        }
+      ]
+    }
+  }
+}
