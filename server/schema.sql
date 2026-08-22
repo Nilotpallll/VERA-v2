@@ -228,3 +228,154 @@ CREATE INDEX IF NOT EXISTS idx_detection_type
 
 CREATE INDEX IF NOT EXISTS idx_threat_indicator_type
     ON threat_indicators(indicator_type);
+
+    -- ============================================================
+-- SEBI VERIFICATION DATABASES
+-- ============================================================
+
+-- Portfolio Managers
+CREATE TABLE IF NOT EXISTS sebi_portfolio_managers (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT,
+  registration_no VARCHAR(100) UNIQUE NOT NULL,
+  contact_person TEXT,
+  address TEXT,
+  email TEXT,
+  telephone TEXT,
+  fax TEXT,
+  city TEXT,
+  state TEXT,
+  pincode TEXT,
+
+  correspondence_address TEXT,
+  correspondence_email TEXT,
+  correspondence_telephone TEXT,
+  correspondence_fax TEXT,
+  correspondence_city TEXT,
+  correspondence_state TEXT,
+  correspondence_pincode TEXT,
+
+  validity_from TEXT,
+  validity_to TEXT,
+  country TEXT,
+
+  source_file TEXT NOT NULL,
+  imported_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_sebi_pm_name
+ON sebi_portfolio_managers(name);
+
+CREATE INDEX IF NOT EXISTS idx_sebi_pm_registration
+ON sebi_portfolio_managers(registration_no);
+
+
+-- Investment Advisers
+CREATE TABLE IF NOT EXISTS sebi_investment_advisers (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT,
+  registration_no VARCHAR(100) UNIQUE NOT NULL,
+  contact_person TEXT,
+  address TEXT,
+  email TEXT,
+  telephone TEXT,
+  fax TEXT,
+  city TEXT,
+  state TEXT,
+  pincode TEXT,
+
+  correspondence_address TEXT,
+  correspondence_email TEXT,
+  correspondence_telephone TEXT,
+  correspondence_fax TEXT,
+  correspondence_city TEXT,
+  correspondence_state TEXT,
+  correspondence_pincode TEXT,
+
+  validity_from TEXT,
+  validity_to TEXT,
+  country TEXT,
+
+  source_file TEXT NOT NULL,
+  imported_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_sebi_ia_name
+ON sebi_investment_advisers(name);
+
+CREATE INDEX IF NOT EXISTS idx_sebi_ia_registration
+ON sebi_investment_advisers(registration_no);
+
+
+-- Foreign Venture Capital Investors
+CREATE TABLE IF NOT EXISTS sebi_fvcis (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT,
+  registration_no VARCHAR(100) UNIQUE NOT NULL,
+  contact_person TEXT,
+  address TEXT,
+  email TEXT,
+  telephone TEXT,
+  fax TEXT,
+  city TEXT,
+  state TEXT,
+  pincode TEXT,
+
+  correspondence_address TEXT,
+  correspondence_email TEXT,
+  correspondence_telephone TEXT,
+  correspondence_fax TEXT,
+  correspondence_city TEXT,
+  correspondence_state TEXT,
+  correspondence_pincode TEXT,
+
+  validity_from TEXT,
+  validity_to TEXT,
+  country TEXT,
+
+  source_file TEXT NOT NULL,
+  imported_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_sebi_fvci_name
+ON sebi_fvcis(name);
+
+CREATE INDEX IF NOT EXISTS idx_sebi_fvci_registration
+ON sebi_fvcis(registration_no);
+
+
+-- Research Analysts
+CREATE TABLE IF NOT EXISTS sebi_research_analysts (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT,
+  registration_no VARCHAR(100) UNIQUE NOT NULL,
+  contact_person TEXT,
+  address TEXT,
+  email TEXT,
+  telephone TEXT,
+  fax TEXT,
+  city TEXT,
+  state TEXT,
+  pincode TEXT,
+
+  correspondence_address TEXT,
+  correspondence_email TEXT,
+  correspondence_telephone TEXT,
+  correspondence_fax TEXT,
+  correspondence_city TEXT,
+  correspondence_state TEXT,
+  correspondence_pincode TEXT,
+
+  validity_from TEXT,
+  validity_to TEXT,
+  country TEXT,
+
+  source_file TEXT NOT NULL,
+  imported_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_sebi_ra_name
+ON sebi_research_analysts(name);
+
+CREATE INDEX IF NOT EXISTS idx_sebi_ra_registration
+ON sebi_research_analysts(registration_no);
