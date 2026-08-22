@@ -4,11 +4,68 @@
 
 @layer base {
   body {
-    @apply bg-[#0b0d12] text-slate-100 selection:bg-teal-300/30 selection:text-white;
+    @apply bg-[#FAF9F5] text-slate-900 selection:bg-gold-500/20 selection:text-navy-950;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  
+  h1, h2, h3, .font-serif-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.015em;
   }
 }
 
-/* Tabular numbers for scores */
+/* Minimal Luxury Custom Utility Classes */
+.luxury-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 20px;
+  box-shadow: 0 4px 24px -2px rgba(15, 23, 42, 0.03), 0 2px 6px -1px rgba(15, 23, 42, 0.01);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxury-card:hover {
+  box-shadow: 0 12px 36px -4px rgba(15, 23, 42, 0.06), 0 4px 12px -2px rgba(15, 23, 42, 0.02);
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+.luxury-card-inset {
+  background: #FAF8F5;
+  border: 1px solid rgba(237, 229, 220, 0.7);
+  border-radius: 16px;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #B8973D 0%, #836324 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.navy-gradient-text {
+  background: linear-gradient(135deg, #0F172A 0%, #334155 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border-glow {
+  box-shadow: 0 0 0 1px rgba(184, 151, 61, 0.25), 0 4px 20px rgba(184, 151, 61, 0.08);
+}
+
+/* Clean luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF9F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #E2E8F0;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }

@@ -1,94 +1,166 @@
 <!DOCTYPE html>
-<html lang="en" class="dark bg-[#06090F] text-slate-100 antialiased selection:bg-cyan-500/20 selection:text-cyan-300">
+<html lang="en" class="bg-[#FAF9F5] text-slate-900 antialiased selection:bg-[#B8973D]/20 selection:text-[#0B132B]">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/icon-192.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="VERA — AI-powered fraud & impersonation early-warning tool for retail investors. Before You Invest, Let VERA Test." />
-    <meta name="theme-color" content="#06090F" />
-    <title>VERA — AI Fraud & Impersonation Early-Warning System</title>
+    <meta name="description" content="VERA — Minimal luxury early-warning fraud defense for retail investors. Every check cross-verified against official SEBI registry data & regulations." />
+    <meta name="theme-color" content="#FAF9F5" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>VERA — Investment Fraud Intelligence & SEBI Cross-Verification</title>
     
-    <!-- Modern Typography: Plus Jakarta Sans, Inter, JetBrains Mono -->
+    <!-- Refined Typography: Playfair Display, Plus Jakarta Sans, Inter, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Fallback Tailwind CSS for direct browser execution -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN Fallback for 100% Instant Rendering Reliability -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
-        darkMode: 'class',
         theme: {
           extend: {
             colors: {
+              cream: {
+                50: '#FDFCFB',
+                100: '#FAF8F5',
+                200: '#F4EFEA',
+                300: '#EDE5DC',
+                400: '#DECFC0',
+                500: '#CBB49E',
+              },
               navy: {
-                950: '#06090F',
-                900: '#0B0F19',
-                850: '#0F1626',
-                800: '#131D31',
-                750: '#1A2640',
-                700: '#1E293B',
-                600: '#334155',
-                500: '#475569',
-                400: '#64748B',
-                300: '#94A3B8',
-                200: '#CBD5E1',
-                100: '#E2E8F0',
+                950: '#0B132B',
+                900: '#0F172A',
+                850: '#152238',
+                800: '#1E293B',
+                700: '#334155',
+                600: '#475569',
+                500: '#64748B',
+                400: '#94A3B8',
+                300: '#CBD5E1',
+                200: '#E2E8F0',
+                100: '#F1F5F9',
                 50: '#F8FAFC'
               },
-              risk: {
-                low: '#10B981',
-                'low-bg': 'rgba(16, 185, 129, 0.12)',
-                'low-border': 'rgba(16, 185, 129, 0.3)',
-                medium: '#F59E0B',
-                'medium-bg': 'rgba(245, 158, 11, 0.12)',
-                'medium-border': 'rgba(245, 158, 11, 0.3)',
-                high: '#EF4444',
-                'high-bg': 'rgba(239, 68, 68, 0.12)',
-                'high-border': 'rgba(239, 68, 68, 0.3)',
-                critical: '#DC2626',
-                'critical-bg': 'rgba(220, 38, 38, 0.16)',
-                'critical-border': 'rgba(220, 38, 38, 0.4)'
+              gold: {
+                50: '#FAF8F0',
+                100: '#F3EEDB',
+                200: '#E7DCB7',
+                300: '#D9C68E',
+                400: '#C7AC62',
+                500: '#B8973D',
+                600: '#A4802E',
+                700: '#836324',
+                800: '#684D20',
+                900: '#543E1D'
+              },
+              verdict: {
+                legitimate: '#059669',
+                'legitimate-bg': '#ECFDF5',
+                'legitimate-border': '#A7F3D0',
+                suspicious: '#D97706',
+                'suspicious-bg': '#FFFBEB',
+                'suspicious-border': '#FDE68A',
+                fraud: '#DC2626',
+                'fraud-bg': '#FEF2F2',
+                'fraud-border': '#FECACA',
               }
             },
             fontFamily: {
-              sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+              serif: ['Playfair Display', 'Georgia', 'serif'],
+              sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
               mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+            },
+            borderRadius: {
+              '12px': '12px',
+              '14px': '14px',
+              '16px': '16px',
+              '20px': '20px',
+              '24px': '24px',
+            },
+            boxShadow: {
+              '2xs': '0 1px 2px 0 rgba(0, 0, 0, 0.03)',
+              'luxury': '0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02)',
+              'luxury-hover': '0 12px 32px -4px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.03)',
+              'luxury-card': '0 1px 3px 0 rgba(0, 0, 0, 0.02), 0 10px 25px -5px rgba(15, 23, 42, 0.04)',
             }
           }
         }
       }
     </script>
+
+    <!-- Embedded Luxury CSS Stylesheet -->
     <style>
-      /* Custom scrollbar and Bloomberg styling utilities */
+      body {
+        background-color: #FAF9F5 !important;
+        color: #0F172A;
+        font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+        margin: 0;
+        padding: 0;
+        -webkit-font-smoothing: antialiased;
+      }
+      
+      h1, h2, h3, .font-serif {
+        font-family: 'Playfair Display', Georgia, serif;
+      }
+
+      .luxury-card {
+        background: #FFFFFF;
+        border: 1px solid rgba(226, 232, 240, 0.85);
+        border-radius: 20px;
+        box-shadow: 0 4px 24px -2px rgba(15, 23, 42, 0.03), 0 2px 6px -1px rgba(15, 23, 42, 0.01);
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .luxury-card:hover {
+        box-shadow: 0 12px 36px -4px rgba(15, 23, 42, 0.06), 0 4px 12px -2px rgba(15, 23, 42, 0.02);
+        border-color: rgba(184, 151, 61, 0.35);
+      }
+
+      .gold-gradient-text {
+        background: linear-gradient(135deg, #B8973D 0%, #836324 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .navy-gradient-text {
+        background: linear-gradient(135deg, #0F172A 0%, #334155 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
       ::-webkit-scrollbar {
         width: 6px;
         height: 6px;
       }
       ::-webkit-scrollbar-track {
-        background: #06090F;
+        background: #FAF9F5;
       }
       ::-webkit-scrollbar-thumb {
-        background: #1E293B;
-        border-radius: 3px;
+        background: #E2E8F0;
+        border-radius: 9999px;
       }
       ::-webkit-scrollbar-thumb:hover {
-        background: #334155;
-      }
-      .tabular-nums {
-        font-variant-numeric: tabular-nums;
-      }
-      @keyframes pulse-subtle {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.6; }
-      }
-      .animate-pulse-subtle {
-        animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        background: #CBD5E1;
       }
     </style>
+    <!-- Compiled Tailwind CSS for 100% Guaranteed Static Style Loading -->
+    <link rel="stylesheet" href="/tailwind-built.css" />
   </head>
-  <body class="bg-navy-950 text-slate-100 min-h-screen font-sans flex flex-col antialiased overflow-x-hidden">
+  <body class="bg-[#FAF9F5] text-slate-900 min-h-screen font-sans flex flex-col antialiased overflow-x-hidden">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    
+    <!-- PWA Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(err => {
+            console.log('SW registration note:', err.message);
+          });
+        });
+      }
+    </script>
   </body>
 </html>

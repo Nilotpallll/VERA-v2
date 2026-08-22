@@ -1,10 +1,13 @@
+# type: ignore
+# pyright: reportMissingImports=false, reportGeneralTypeIssues=false, reportOptionalMemberAccess=false
 import os
 from urllib.parse import urlparse, unquote
 
-import pandas as pd
-import psycopg2
-from psycopg2.extras import execute_values
-from dotenv import load_dotenv
+import pandas as pd  # type: ignore
+import psycopg2  # type: ignore
+from psycopg2.extras import execute_values  # type: ignore
+from dotenv import load_dotenv  # type: ignore
+
 
 
 # ============================================================

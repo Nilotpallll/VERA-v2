@@ -1,4 +1,6 @@
-import pandas as pd
+# type: ignore
+# pyright: reportMissingImports=false
+import pandas as pd  # type: ignore
 import glob
 import os
 

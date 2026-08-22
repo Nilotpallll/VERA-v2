@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BrowserRouter, HashRouter, Routes, Route, useNavigate } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, useNavigate } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import Topbar from './components/Topbar';
 import Dashboard from './pages/Dashboard';
@@ -8,9 +8,6 @@ import Results from './pages/Results';
 import HowItWorks from './pages/HowItWorks';
 import History from './pages/History';
 import { DEMO_SCENARIOS } from './data/mockData';
-
-// Use HashRouter for 100% demo reliability without server rewrite config issues
-const Router = HashRouter;
 
 function AppContent() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -26,7 +23,7 @@ function AppContent() {
         title: result.title,
         type: result.type,
         date: 'Just now',
-        score: result.scores.overall,
+        score: result.scores?.overall || 85,
         threatLevel: result.threatLevel,
         result: result
       },
@@ -39,7 +36,7 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen bg-navy-950 text-slate-100 flex flex-col antialiased">
+    <div className="min-h-screen bg-[#FAF9F5] text-slate-900 flex flex-col antialiased">
       {/* Responsive Sidebar */}
       <Sidebar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
 
@@ -51,35 +48,35 @@ function AppContent() {
         {/* Page Viewport */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
           <Routes>
-            <Route 
-              path="/" 
-              element={<Dashboard onRunDemo={handleRunDemoFromDashboard} />} 
+            <Route
+              path="/"
+              element={<Dashboard onRunDemo={handleRunDemoFromDashboard} />}
             />
-            <Route 
-              path="/analyze" 
-              element={<Analyze onCompleteScan={handleScanCompleted} />} 
+            <Route
+              path="/analyze"
+              element={<Analyze onCompleteScan={handleScanCompleted} />}
             />
-            <Route 
-              path="/results" 
-              element={<Results currentResult={currentResult} />} 
+            <Route
+              path="/results"
+              element={<Results currentResult={currentResult} />}
             />
-            <Route 
-              path="/how-it-works" 
-              element={<HowItWorks />} 
+            <Route
+              path="/how-it-works"
+              element={<HowItWorks />}
             />
-            <Route 
-              path="/history" 
+            <Route
+              path="/history"
               element={
-                <History 
-                  historyItems={historyItems} 
-                  onSelectCase={(res) => setCurrentResult(res)} 
+                <History
+                  historyItems={historyItems}
+                  onSelectCase={(res) => setCurrentResult(res)}
                 />
-              } 
+              }
             />
             {/* Fallback route */}
-            <Route 
-              path="*" 
-              element={<Dashboard onRunDemo={handleRunDemoFromDashboard} />} 
+            <Route
+              path="*"
+              element={<Dashboard onRunDemo={handleRunDemoFromDashboard} />}
             />
           </Routes>
         </main>

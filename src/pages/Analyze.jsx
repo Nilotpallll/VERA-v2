@@ -1,29 +1,177 @@
-import React, { useState } from 'react';
-import { Globe2, MessageSquare, ShieldAlert, Video } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import Button from '../components/Button';
-import UploadZone from '../components/UploadZone';
-import MessageInput from '../components/MessageInput';
-import PlatformInput from '../components/PlatformInput';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import UnifiedCheckZone from '../components/UnifiedCheckZone';
 import { DEMO_SCENARIOS } from '../data/mockData';
-import { analyzeCustomContent } from '../services/mockAnalysis';
 import { analyzeWithApi } from '../services/analysisApi';
-
-const modes = [{ id: 'message', label: 'Message', icon: MessageSquare }, { id: 'media', label: 'Media', icon: Video }, { id: 'platform', label: 'Website', icon: Globe2 }];
+import { analyzeCustomContent } from '../services/mockAnalysis';
+import { ShieldCheck, Sparkles, Scale, Info } from 'lucide-react';
 
 export default function Analyze({ onCompleteScan }) {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState('message');
-  const [messageText, setMessageText] = useState(''); const [sender, setSender] = useState(''); const [channel, setChannel] = useState('');
-  const [mediaFile, setMediaFile] = useState(null); const [claimedPerson, setClaimedPerson] = useState('');
-  const [platformUrl, setPlatformUrl] = useState(''); const [platformName, setPlatformName] = useState(''); const [regNumber, setRegNumber] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false); const [error, setError] = useState('');
-  const loadDemo = () => { const demo = DEMO_SCENARIOS.advisor; setActiveTab('message'); setMessageText(demo.inputData.messageText); setSender(demo.inputData.sender); setChannel(demo.inputData.platformName); };
-  const submit = async () => {
+  const [searchParams] = useSearchParams();
+
+  const [inputContent, setInputContent] = useState('');
+  const [uploadedFile, setUploadedFile] = useState(null);
+  const [claimedEntity, setClaimedEntity] = useState('');
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [error, setError] = useState('');
+
+  // Handle demo scenario param from dashboard
+  useEffect(() => {
+    const demoKey = searchParams.get('demo');
+    if (demoKey && DEMO_SCENARIOS[demoKey]) {
+      handleLoadPreset(demoKey);
+    }
+  }, [searchParams]);
+
+  const handleLoadPreset = (scenarioKey) => {
     setError('');
-    if ((activeTab === 'message' && !messageText.trim()) || (activeTab === 'media' && !mediaFile) || (activeTab === 'platform' && !platformUrl.trim())) { setError('Add the content you want VERA to screen.'); return; }
-    setIsSubmitting(true);
-    try { const payload = { type: activeTab, messageText, mediaFile, platformUrl, platformName, sender, channel, claimedPerson }; let result; try { result = await analyzeWithApi(payload); } catch { result = analyzeCustomContent({ type: activeTab, text: messageText, url: platformUrl, file: mediaFile, sender: sender || claimedPerson, platformName }); } onCompleteScan?.(result); navigate('/results', { state: { result } }); } finally { setIsSubmitting(false); }
+    const scenario = DEMO_SCENARIOS[scenarioKey];
+    if (!scenario) return;
+
+    if (scenario.type === 'media') {
+      setInputContent('');
+      setUploadedFile({
+        name: 'ceo_deepfake_promo.mp4',
+        type: 'video/mp4',
+        size: 14 * 1024 * 1024
+      });
+      setClaimedEntity('SEBI Registered Broker MD');
+    } else if (scenario.type === 'platform') {
+      setInputContent(scenario.inputData?.platformUrl || 'https://sebi-profit-invest-official.xyz/register');
+      setUploadedFile(null);
+      setClaimedEntity('SEBI Official Portal');
+    } else {
+      setInputContent(scenario.inputData?.messageText || '');
+      setUploadedFile(null);
+      setClaimedEntity(scenario.inputData?.sender || 'Capital Advisers Pvt Ltd');
+    }
   };
-  return <div className="mx-auto max-w-3xl pb-14 pt-6 sm:pt-12"><p className="text-xs font-medium uppercase tracking-[0.2em] text-teal-300">Analysis</p><h1 className="mt-3 text-3xl font-semibold tracking-tight text-white">What would you like to check?</h1><p className="mt-3 text-sm leading-6 text-slate-500">Share one item at a time for a focused risk assessment.</p><div className="mt-9 rounded-2xl border border-white/10 bg-white/[0.03]"><div className="grid grid-cols-3 border-b border-white/10">{modes.map(({ id, label, icon: Icon }) => <button key={id} onClick={() => { setActiveTab(id); setError(''); }} className={`flex items-center justify-center gap-2 px-2 py-4 text-sm transition ${activeTab === id ? 'border-b-2 border-teal-300 text-white' : 'text-slate-500 hover:text-slate-300'}`}><Icon className="h-4 w-4" />{label}</button>)}</div><div className="p-5 sm:p-8">{activeTab === 'message' && <MessageInput messageText={messageText} setMessageText={setMessageText} sender={sender} setSender={setSender} channel={channel} setChannel={setChannel} onSelectPreset={loadDemo} />}{activeTab === 'media' && <UploadZone file={mediaFile} setFile={setMediaFile} claimedPerson={claimedPerson} setClaimedPerson={setClaimedPerson} onSelectPreset={() => {}} />}{activeTab === 'platform' && <PlatformInput url={platformUrl} setUrl={setPlatformUrl} platformName={platformName} setPlatformName={setPlatformName} regNumber={regNumber} setRegNumber={setRegNumber} onSelectPreset={() => {}} />}{error && <p className="mt-5 text-sm text-rose-300">{error}</p>}<div className="mt-7 flex items-center justify-between border-t border-white/10 pt-5"><p className="hidden text-xs text-slate-600 sm:block">Your input is used only for this analysis.</p><Button className="w-full sm:w-auto" size="lg" icon={ShieldAlert} disabled={isSubmitting} onClick={submit}>{isSubmitting ? 'Analyzing…' : 'Analyze risk'}</Button></div></div></div></div>;
+
+  const handleAnalyze = async () => {
+    setError('');
+    const textTrimmed = (inputContent || '').trim();
+
+    if (!textTrimmed && !uploadedFile) {
+      setError('Please paste text, a URL, or upload a video / image to check.');
+      return;
+    }
+
+    setIsAnalyzing(true);
+
+    try {
+      let routedType = 'message';
+      let payload = {
+        messageText: textTrimmed,
+        mediaFile: uploadedFile,
+        platformUrl: '',
+        claimedPerson: claimedEntity
+      };
+
+      if (uploadedFile) {
+        routedType = 'media';
+        payload.type = 'media';
+      } else if (/^(https?:\/\/|www\.)/i.test(textTrimmed) || textTrimmed.includes('.com') || textTrimmed.includes('.xyz')) {
+        routedType = 'platform';
+        payload.type = 'platform';
+        payload.platformUrl = textTrimmed;
+      } else {
+        routedType = 'message';
+        payload.type = 'message';
+      }
+
+      let result;
+      try {
+        result = await analyzeWithApi(payload);
+      } catch (err) {
+        console.warn('API call fallback to local analysis engine:', err.message);
+        result = analyzeCustomContent({
+          type: routedType,
+          text: textTrimmed,
+          url: payload.platformUrl,
+          file: uploadedFile,
+          sender: claimedEntity
+        });
+      }
+
+      // Pass result to parent state and navigate to Results screen
+      onCompleteScan?.(result);
+      navigate('/results', { state: { result } });
+    } catch (err) {
+      setError('An unexpected error occurred during verification. Please try again.');
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
+
+  return (
+    <div className="mx-auto max-w-4xl pb-16 pt-4 sm:pt-8">
+      {/* Refined Luxury Header */}
+      <div className="text-center max-w-2xl mx-auto mb-10">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-100 border border-gold-500/30 text-gold-800 text-xs font-semibold tracking-wider uppercase mb-4 shadow-sm">
+          <Sparkles className="w-3.5 h-3.5 text-gold-600" />
+          <span>Unified Intelligence Engine</span>
+        </div>
+        <h1 className="text-3xl sm:text-4xl font-serif font-bold tracking-tight text-navy-950">
+          Verify Financial Content
+        </h1>
+        <p className="mt-3 text-sm text-slate-500 font-sans leading-relaxed">
+          Drop any suspicious message, deepfake video, or platform URL. VERA extracts biometric, linguistic, and regulatory features and cross-references SEBI’s registered database.
+        </p>
+      </div>
+
+      {/* Unified Verification Dropzone & Check Panel */}
+      <UnifiedCheckZone
+        inputContent={inputContent}
+        setInputContent={setInputContent}
+        uploadedFile={uploadedFile}
+        setUploadedFile={setUploadedFile}
+        claimedEntity={claimedEntity}
+        setClaimedEntity={setClaimedEntity}
+        onAnalyze={handleAnalyze}
+        isAnalyzing={isAnalyzing}
+        onSelectPreset={handleLoadPreset}
+      />
+
+      {error && (
+        <div className="mt-4 p-4 rounded-[14px] bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium flex items-center gap-2">
+          <Info className="w-4 h-4 text-rose-600 shrink-0" />
+          <span>{error}</span>
+        </div>
+      )}
+
+      {/* SEBI Compliance Scope Guarantee Cards */}
+      <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div className="p-5 rounded-[18px] bg-white border border-slate-200/80 shadow-luxury">
+          <div className="w-9 h-9 rounded-full bg-cream-100 border border-gold-500/20 flex items-center justify-center text-gold-700 mb-3">
+            <Scale className="w-4 h-4" />
+          </div>
+          <h4 className="text-sm font-serif font-bold text-navy-950">SEBI Regulation Mapping</h4>
+          <p className="mt-1.5 text-xs text-slate-500 leading-relaxed">
+            Checks against SEBI (Investment Advisers) Regulations 2013 & Prohibition of Fraudulent Trade Practices.
+          </p>
+        </div>
+
+        <div className="p-5 rounded-[18px] bg-white border border-slate-200/80 shadow-luxury">
+          <div className="w-9 h-9 rounded-full bg-cream-100 border border-gold-500/20 flex items-center justify-center text-gold-700 mb-3">
+            <ShieldCheck className="w-4 h-4 text-emerald-600" />
+          </div>
+          <h4 className="text-sm font-serif font-bold text-navy-950">4,042+ Intermediaries</h4>
+          <p className="mt-1.5 text-xs text-slate-500 leading-relaxed">
+            Instant lookups across Investment Advisers, Research Analysts, Portfolio Managers, and FVCIs.
+          </p>
+        </div>
+
+        <div className="p-5 rounded-[18px] bg-white border border-slate-200/80 shadow-luxury">
+          <div className="w-9 h-9 rounded-full bg-cream-100 border border-gold-500/20 flex items-center justify-center text-gold-700 mb-3">
+            <Sparkles className="w-4 h-4 text-gold-600" />
+          </div>
+          <h4 className="text-sm font-serif font-bold text-navy-950">Biometric & Linguistic AI</h4>
+          <p className="mt-1.5 text-xs text-slate-500 leading-relaxed">
+            Multi-modal analysis evaluating facial artifacts, synthetic speech patterns, urgency, and UPI flags.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
 }

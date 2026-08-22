@@ -1,23 +1,27 @@
 import React, { useEffect, useState } from 'react';
-import { getRiskLevel, getRiskColor, getRiskBadgeClasses } from '../utils/riskUtils';
-import { ShieldAlert, ShieldCheck, AlertTriangle } from 'lucide-react';
+import { ShieldAlert, ShieldCheck, AlertTriangle, Sparkles } from 'lucide-react';
 
 export default function RiskGauge({ score = 91, confidence = 98.4, size = 260 }) {
   const [displayScore, setDisplayScore] = useState(0);
   const targetScore = Math.min(Math.max(score, 0), 100);
-  const riskLevel = getRiskLevel(targetScore);
-  const riskColor = getRiskColor(targetScore);
 
-  // Animated Count-Up on Mount or Score Change
+  const getVerdict = (s) => {
+    if (s >= 70) return { label: 'HIGH RISK / FRAUD', color: '#DC2626', bg: '#FEF2F2', border: '#FECACA', icon: ShieldAlert };
+    if (s >= 35) return { label: 'SUSPICIOUS SIGNAL', color: '#D97706', bg: '#FFFBEB', border: '#FDE68A', icon: AlertTriangle };
+    return { label: 'LEGITIMATE / LOW RISK', color: '#059669', bg: '#ECFDF5', border: '#A7F3D0', icon: ShieldCheck };
+  };
+
+  const verdict = getVerdict(targetScore);
+  const StatusIcon = verdict.icon;
+
   useEffect(() => {
     let start = 0;
-    const duration = 1200; // 1.2s
+    const duration = 1000;
     const startTime = performance.now();
 
     const animate = (currentTime) => {
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      // Ease out cubic
       const easeOut = 1 - Math.pow(1 - progress, 3);
       const current = Math.round(start + (targetScore - start) * easeOut);
       setDisplayScore(current);
@@ -30,54 +34,50 @@ export default function RiskGauge({ score = 91, confidence = 98.4, size = 260 })
     requestAnimationFrame(animate);
   }, [targetScore]);
 
-  // Semicircle geometry calculations
-  const strokeWidth = 14;
-  const radius = 90;
-  const circumference = Math.PI * radius; // Half-circle circumference
+  const strokeWidth = 12;
+  const radius = 88;
+  const circumference = Math.PI * radius;
   const strokeDashoffset = circumference - (circumference * (displayScore / 100));
 
-  const StatusIcon = targetScore >= 60 ? ShieldAlert : targetScore >= 35 ? AlertTriangle : ShieldCheck;
-
   return (
-    <div className="flex flex-col items-center justify-center p-4">
-      {/* Top Threat Indicator Tag */}
-      <div className="mb-2">
-        <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded text-xs font-mono font-bold tracking-widest border ${getRiskBadgeClasses(riskLevel)}`}>
-          <StatusIcon className="w-3.5 h-3.5" />
-          {riskLevel} RISK DETECTED
+    <div className="flex flex-col items-center justify-center p-5 bg-white rounded-[20px] border border-slate-200/80 shadow-luxury">
+      {/* Verdict Pill */}
+      <div className="mb-3">
+        <span
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border shadow-sm"
+          style={{ backgroundColor: verdict.bg, color: verdict.color, borderColor: verdict.border }}
+        >
+          <StatusIcon className="w-4 h-4" />
+          {verdict.label}
         </span>
       </div>
 
-      {/* SVG Semicircle Radial Meter */}
-      <div className="relative flex items-center justify-center" style={{ width: size, height: size * 0.65 }}>
-        <svg 
-          viewBox="0 0 220 130" 
-          className="w-full h-full overflow-visible"
-        >
-          {/* Background Arc */}
+      {/* SVG Radial Arc */}
+      <div className="relative flex items-center justify-center" style={{ width: size, height: size * 0.62 }}>
+        <svg viewBox="0 0 220 125" className="w-full h-full overflow-visible">
+          {/* Defs for Gradient */}
+          <defs>
+            <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#10B981" />
+              <stop offset="50%" stopColor="#F59E0B" />
+              <stop offset="100%" stopColor="#DC2626" />
+            </linearGradient>
+          </defs>
+
+          {/* Background Track */}
           <path
-            d="M 20 115 A 90 90 0 0 1 200 115"
+            d="M 22 110 A 88 88 0 0 1 198 110"
             fill="none"
-            stroke="#1E293B"
+            stroke="#F1F5F9"
             strokeWidth={strokeWidth}
             strokeLinecap="round"
           />
 
-          {/* Tick marks / Grid markers */}
-          <path
-            d="M 20 115 A 90 90 0 0 1 200 115"
-            fill="none"
-            stroke="#0B0F19"
-            strokeWidth={strokeWidth}
-            strokeDasharray="2 12"
-            className="opacity-40"
-          />
-
           {/* Value Arc */}
           <path
-            d="M 20 115 A 90 90 0 0 1 200 115"
+            d="M 22 110 A 88 88 0 0 1 198 110"
             fill="none"
-            stroke={riskColor}
+            stroke={verdict.color}
             strokeWidth={strokeWidth}
             strokeDasharray={circumference}
             strokeDashoffset={strokeDashoffset}
@@ -88,35 +88,34 @@ export default function RiskGauge({ score = 91, confidence = 98.4, size = 260 })
           />
         </svg>
 
-        {/* Center Tabular Score Display */}
-        <div className="absolute inset-x-0 bottom-1 flex flex-col items-center justify-center text-center">
+        {/* Center Score */}
+        <div className="absolute inset-x-0 bottom-0 flex flex-col items-center justify-center text-center">
           <div className="flex items-baseline justify-center gap-1">
-            <span 
-              className="text-5xl font-extrabold tracking-tight font-mono tabular-nums leading-none"
-              style={{ color: riskColor }}
+            <span
+              className="text-5xl font-serif font-bold tracking-tight tabular-nums leading-none"
+              style={{ color: verdict.color }}
             >
               {displayScore}
             </span>
-            <span className="text-sm font-mono text-slate-500 font-bold">/100</span>
+            <span className="text-sm font-medium text-slate-400 font-mono">/100</span>
           </div>
-          <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mt-1">
-            Fraud Risk Index
+          <span className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase mt-1">
+            SEBI Risk Index
           </span>
         </div>
       </div>
 
-      {/* Threshold Scale Indicator */}
-      <div className="w-full max-w-[240px] flex justify-between text-[10px] font-mono text-slate-500 mt-2 px-1">
-        <span>0 LOW</span>
-        <span>35 MED</span>
-        <span>60 HIGH</span>
-        <span className="text-red-400 font-semibold">80+ CRIT</span>
+      {/* Threshold Legend */}
+      <div className="w-full max-w-[220px] flex justify-between text-[10px] font-medium text-slate-400 mt-2 px-1">
+        <span className="text-emerald-700 font-semibold">0-34 Safe</span>
+        <span className="text-amber-700 font-semibold">35-69 Caution</span>
+        <span className="text-red-700 font-semibold">70-100 High Risk</span>
       </div>
 
-      {/* Confidence Pill */}
-      <div className="mt-3 flex items-center gap-2 text-xs font-mono text-slate-400 bg-navy-950/80 px-3 py-1 rounded-full border border-navy-800">
-        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-        <span>Model Confidence: <strong className="text-slate-200">{confidence}%</strong></span>
+      {/* Model Confidence Pill */}
+      <div className="mt-4 flex items-center gap-2 text-xs text-slate-600 bg-[#FAF9F5] px-3.5 py-1.5 rounded-full border border-slate-200/80">
+        <Sparkles className="w-3.5 h-3.5 text-gold-600" />
+        <span>Confidence: <strong className="text-navy-950 font-semibold">{confidence}%</strong></span>
       </div>
     </div>
   );

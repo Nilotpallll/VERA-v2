@@ -23,6 +23,14 @@ const server = app.listen(PORT, () => {
   `);
 });
 
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`[Server] Port ${PORT} is already in use by an existing instance.`);
+  } else {
+    console.error('[Server] Fatal server error:', err);
+  }
+});
+
 // ── Graceful shutdown ─────────────────────────────────────────────────────────
 function shutdown(signal) {
   console.log(`\n[Server] Received ${signal}. Shutting down …`);

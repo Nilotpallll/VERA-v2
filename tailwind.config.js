@@ -2,44 +2,74 @@
 export default {
   content: [
     "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    "./src/**/*.{js,ts,jsx,tsx,html}",
   ],
   theme: {
     extend: {
       colors: {
+        cream: {
+          50: '#FDFCFB',
+          100: '#FAF8F5',
+          200: '#F4EFEA',
+          300: '#EDE5DC',
+          400: '#DECFC0',
+          500: '#CBB49E',
+        },
         navy: {
-          950: '#06090F',
-          900: '#0B0F19',
-          850: '#0F1626',
-          800: '#131D31',
-          750: '#1A2640',
-          700: '#1E293B',
-          600: '#334155',
-          500: '#475569',
-          400: '#64748B',
-          300: '#94A3B8',
-          200: '#CBD5E1',
-          100: '#E2E8F0',
+          950: '#0B132B',
+          900: '#0F172A',
+          850: '#152238',
+          800: '#1E293B',
+          700: '#334155',
+          600: '#475569',
+          500: '#64748B',
+          400: '#94A3B8',
+          300: '#CBD5E1',
+          200: '#E2E8F0',
+          100: '#F1F5F9',
           50: '#F8FAFC'
         },
-        risk: {
-          low: '#10B981',        // Green
-          'low-bg': 'rgba(16, 185, 129, 0.12)',
-          'low-border': 'rgba(16, 185, 129, 0.3)',
-          medium: '#F59E0B',     // Amber
-          'medium-bg': 'rgba(245, 158, 11, 0.12)',
-          'medium-border': 'rgba(245, 158, 11, 0.3)',
-          high: '#EF4444',       // Red
-          'high-bg': 'rgba(239, 68, 68, 0.12)',
-          'high-border': 'rgba(239, 68, 68, 0.3)',
-          critical: '#DC2626',   // Critical Red
-          'critical-bg': 'rgba(220, 38, 38, 0.16)',
-          'critical-border': 'rgba(220, 38, 38, 0.4)'
+        gold: {
+          50: '#FAF8F0',
+          100: '#F3EEDB',
+          200: '#E7DCB7',
+          300: '#D9C68E',
+          400: '#C7AC62',
+          500: '#B8973D',
+          600: '#A4802E',
+          700: '#836324',
+          800: '#684D20',
+          900: '#543E1D'
+        },
+        verdict: {
+          legitimate: '#059669',
+          'legitimate-bg': '#ECFDF5',
+          'legitimate-border': '#A7F3D0',
+          suspicious: '#D97706',
+          'suspicious-bg': '#FFFBEB',
+          'suspicious-border': '#FDE68A',
+          fraud: '#DC2626',
+          'fraud-bg': '#FEF2F2',
+          'fraud-border': '#FECACA',
         }
       },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+        serif: ['Playfair Display', 'Cinzel', 'Georgia', 'serif'],
+        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+      },
+      borderRadius: {
+        '12px': '12px',
+        '14px': '14px',
+        '16px': '16px',
+        '20px': '20px',
+        '24px': '24px',
+      },
+      boxShadow: {
+        '2xs': '0 1px 2px 0 rgba(0, 0, 0, 0.03)',
+        'luxury': '0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02)',
+        'luxury-hover': '0 12px 32px -4px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.03)',
+        'luxury-card': '0 1px 3px 0 rgba(0, 0, 0, 0.02), 0 10px 25px -5px rgba(15, 23, 42, 0.04)',
       }
     },
   },
