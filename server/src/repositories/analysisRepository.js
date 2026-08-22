@@ -50,8 +50,8 @@ async function createAnalysis(analysis, findings = []) {
     if (findings.length > 0) {
       const insertFinding = `
         INSERT INTO risk_findings
-          (analysis_id, category, severity, title, description, score_contribution)
-        VALUES ($1,$2,$3,$4,$5,$6)
+          (analysis_id, category, severity, title, description, reason_code, score_contribution)
+        VALUES ($1,$2,$3,$4,$5,$6,$7)
       `;
       for (const f of findings) {
         await client.query(insertFinding, [
@@ -60,6 +60,7 @@ async function createAnalysis(analysis, findings = []) {
           f.severity,
           f.title,
           f.description,
+          f.reasonCode || null,
           f.scoreContribution ?? 0,
         ]);
       }
@@ -143,7 +144,7 @@ async function getAnalysisById(id) {
 
   const findingsSql = `
     SELECT
-      id, category, severity, title, description, score_contribution, created_at
+      id, category, severity, title, description, reason_code, score_contribution, created_at
     FROM risk_findings
     WHERE analysis_id = $1
     ORDER BY score_contribution DESC

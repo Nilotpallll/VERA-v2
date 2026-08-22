@@ -1,0 +1,8 @@
+{
+  "provider": "efficientnet-b0",
+  "version": "b0-demo-v1",
+  "classThresholds": {
+    "highRisk": 0.8,
+    "mediumRisk": 0.55
+  }
+}

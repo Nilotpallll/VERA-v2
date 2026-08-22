@@ -43,77 +43,14 @@ CREATE TABLE IF NOT EXISTS analyses (
 -- ============================================================
 
 CREATE TABLE IF NOT EXISTS risk_findings (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-
-    analysis_id UUID NOT NULL
-        REFERENCES analyses(id)
-        ON DELETE CASCADE,
-
-    category VARCHAR(50) NOT NULL,
-
-    severity VARCHAR(10) NOT NULL
-        CHECK (severity IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')),
-
-    title TEXT NOT NULL,
-    description TEXT NOT NULL,
-
-    score_contribution NUMERIC(5,2) NOT NULL DEFAULT 0,
-
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-
--- ============================================================
--- DATASETS
--- ============================================================
-
-CREATE TABLE IF NOT EXISTS datasets (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-
-    name TEXT NOT NULL UNIQUE,
-
-    source TEXT,
-
-    category TEXT NOT NULL,
-
-    description TEXT,
-
-    version TEXT,
-
-    sample_count BIGINT DEFAULT 0,
-
-    status TEXT DEFAULT 'pending',
-
-    created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
-
--- ============================================================
--- DATASET SAMPLES
--- ============================================================
-
-CREATE TABLE IF NOT EXISTS dataset_samples (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-
-    dataset_id UUID NOT NULL
-        REFERENCES datasets(id)
-        ON DELETE CASCADE,
-
-    sample_type TEXT NOT NULL,
-
-    content TEXT,
-
-    label TEXT,
-
-    label_numeric INTEGER,
-
-    manipulation_type TEXT,
-
-    file_path TEXT,
-
-    metadata JSONB DEFAULT '{}'::jsonb,
-
-    created_at TIMESTAMPTZ DEFAULT NOW()
+  id                UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
+  analysis_id       UUID        NOT NULL REFERENCES analyses(id) ON DELETE CASCADE,
+  category          VARCHAR(50) NOT NULL,
+  severity          VARCHAR(10) NOT NULL CHECK (severity IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')),
+  title             TEXT        NOT NULL,
+  description       TEXT        NOT NULL,
+  score_contribution NUMERIC(5,2) NOT NULL DEFAULT 0,
+  created_at        TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 
@@ -197,19 +134,11 @@ CREATE TABLE IF NOT EXISTS threat_indicators (
 
 -- ============================================================
 -- INDEXES
--- ============================================================
-
-CREATE INDEX IF NOT EXISTS idx_analyses_created_at
-    ON analyses(created_at DESC);
-
-CREATE INDEX IF NOT EXISTS idx_analyses_analysis_type
-    ON analyses(analysis_type);
-
-CREATE INDEX IF NOT EXISTS idx_analyses_risk_level
-    ON analyses(risk_level);
-
-CREATE INDEX IF NOT EXISTS idx_risk_findings_analysis
-    ON risk_findings(analysis_id);
+-- ─────────────────────────────────────────
+CREATE INDEX IF NOT EXISTS idx_analyses_created_at     ON analyses(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_analyses_analysis_type  ON analyses(analysis_type);
+CREATE INDEX IF NOT EXISTS idx_analyses_risk_level     ON analyses(risk_level);
+CREATE INDEX IF NOT EXISTS idx_risk_findings_analysis  ON risk_findings(analysis_id);
 
 CREATE INDEX IF NOT EXISTS idx_samples_dataset
     ON dataset_samples(dataset_id);

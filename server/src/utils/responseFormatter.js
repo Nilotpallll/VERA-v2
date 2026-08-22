@@ -1,62 +1,67 @@
 'use strict';
 /**
  * utils/responseFormatter.js
- *
- * Single source of truth for the API response shape.
- * Every analysis endpoint must call formatAnalysisResponse().
- * This guarantees a consistent structure for the frontend team.
  */
 
-/**
- * Convert a DB record + computed scores into the standard API response envelope.
- *
- * @param {object} record  Row(s) from analyses + findings joined
- * @param {object} computed
- * @param {number} [computed.communicationScore]
- * @param {number} [computed.platformScore]
- * @param {number} [computed.deepfakeScore]
- * @param {number} computed.overallScore
- * @param {string} computed.riskLevel
- * @param {string} computed.recommendation
- * @returns {object}
- */
 function formatAnalysisResponse(record, computed) {
-  // Prefer computed values (fresh from service) over DB values for the response
   const communicationScore = computed.communicationScore ?? Number(record.communication_score) ?? 0;
-  const platformScore      = computed.platformScore      ?? Number(record.platform_score)      ?? 0;
-  const deepfakeScore      = computed.deepfakeScore      ?? Number(record.deepfake_score)      ?? 0;
-  const overallScore       = computed.overallScore       ?? Number(record.overall_score);
-  const riskLevel          = computed.riskLevel          ?? record.risk_level;
-  const recommendation     = computed.recommendation     ?? '';
+  const platformScore = computed.platformScore ?? Number(record.platform_score) ?? 0;
+  const deepfakeScore = computed.deepfakeScore ?? Number(record.deepfake_score) ?? 0;
+  const overallScore = computed.overallScore ?? Number(record.overall_score);
+  const riskLevel = computed.riskLevel ?? record.risk_level;
+  const recommendation = computed.recommendation ?? '';
 
-  // Normalise findings from DB (snake_case) or service (camelCase)
   const findings = (record.findings || []).map((f) => ({
-    category:          f.category,
-    severity:          f.severity,
-    title:             f.title,
-    description:       f.description,
+    category: f.category,
+    severity: f.severity,
+    title: f.title,
+    description: f.description,
+    reasonCode: f.reason_code || f.reasonCode || 'UNKNOWN_SIGNAL',
+    whyFlagged: f.why_flagged || f.whyFlagged,
+    sebiGuidelines: f.sebi_guidelines || f.sebiGuidelines || [],
     scoreContribution: Number(f.score_contribution ?? f.scoreContribution ?? 0),
   }));
+
+  const explainability = computed.explainability || {
+    risk_label: riskLevel,
+    risk_score: overallScore,
+    reason_codes: [...new Set(findings.map((f) => f.reasonCode))],
+    modality: record.analysis_type === 'MEDIA' ? 'vid' : 'msg',
+    sebi_guidelines: [],
+    findings,
+  };
 
   return {
     success: true,
     data: {
-      id:   record.id,
+      id: record.id,
       type: record.analysis_type,
+      modality: explainability.modality,
 
       scores: {
-        deepfake:      deepfakeScore,
+        deepfake: deepfakeScore,
         communication: communicationScore,
-        platform:      platformScore,
-        overall:       overallScore,
+        platform: platformScore,
+        overall: overallScore,
       },
 
       riskLevel,
-      findings,
+      findings: explainability.findings,
       recommendation,
 
+      risk_label: explainability.risk_label,
+      risk_score: explainability.risk_score,
+      reason_codes: explainability.reason_codes,
+      explainability: {
+        modality: explainability.modality,
+        risk_label: explainability.risk_label,
+        risk_score: explainability.risk_score,
+        reason_codes: explainability.reason_codes,
+        sebi_guidelines: explainability.sebi_guidelines,
+      },
+
       analysisProvider: record.analysis_provider,
-      createdAt:        record.created_at,
+      createdAt: record.created_at,
     },
   };
 }

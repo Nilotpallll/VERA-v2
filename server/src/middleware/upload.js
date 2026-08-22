@@ -8,7 +8,7 @@
  *
  * Limits:
  *   - 100 MB per upload (adjust for your demo environment)
- *   - Accepted MIME types: mp4, mov, avi, wav, mp3
+ *   - Accepted MIME types: mp4, mov, avi, wav, mp3, jpg, png, webp
  */
 
 const multer   = require('multer');
@@ -21,6 +21,9 @@ const ALLOWED_MIMETYPES = new Set([
   'audio/wav',
   'audio/x-wav',
   'audio/mpeg',        // .mp3
+  'image/jpeg',
+  'image/png',
+  'image/webp',
 ]);
 
 const MAX_SIZE_BYTES = 100 * 1024 * 1024; // 100 MB
@@ -35,7 +38,7 @@ function fileFilter(_req, file, cb) {
     cb(
       new AppError(
         `Unsupported file type: ${file.mimetype}. ` +
-        'Accepted types: mp4, mov, avi, wav, mp3.',
+        'Accepted types: mp4, mov, avi, wav, mp3, jpg, png, webp.',
         400
       )
     );

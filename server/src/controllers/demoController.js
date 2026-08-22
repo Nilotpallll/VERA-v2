@@ -15,6 +15,7 @@ const deepfakeService = require('../services/deepfakeAnalysisService');
 const fusion          = require('../services/riskFusionEngine');
 const repo            = require('../repositories/analysisRepository');
 const { formatAnalysisResponse } = require('../utils/responseFormatter');
+const sebiMapper      = require('../services/sebiGuidelineMapper');
 
 // ── Canned demo scenario ──────────────────────────────────────────────────────
 
@@ -44,7 +45,7 @@ async function demoAnalyze(req, res, next) {
     const { platformScore, findings: platFindings } =
       platformService.analyzePlatform(DEMO_URL, DEMO_COMPANY);
 
-    const { deepfakeScore, analysisProvider, findings: mediaFindings } =
+    const { deepfakeScore, analysisProvider, findings: mediaFindings, modality: mediaModality } =
       await deepfakeService.analyzeMedia(DEMO_FILE);
 
     // 2. Fuse scores (COMBINED profile — all three components matter)
@@ -63,6 +64,14 @@ async function demoAnalyze(req, res, next) {
       ...mediaFindings.filter((f) => f.category !== 'ANALYSIS_NOTE'),
     ];
 
+    const explainability = sebiMapper.buildExplainability({
+      riskLevel,
+      overallScore,
+      analysisType: 'MEDIA',
+      findings: allFindings,
+      modality: mediaModality || 'vid',
+    });
+
     // 4. Persist to DB so the history endpoint reflects the demo run
     const analysisId = await repo.createAnalysis(
       {
@@ -76,7 +85,7 @@ async function demoAnalyze(req, res, next) {
         risk_level:           riskLevel,
         analysis_provider:    `DEMO | MSG:MVP_RULE_ENGINE | PLATFORM:MVP_RULE_ENGINE | MEDIA:${analysisProvider}`,
       },
-      allFindings
+      explainability.findings
     );
 
     const record = await repo.getAnalysisById(analysisId);
@@ -90,6 +99,7 @@ async function demoAnalyze(req, res, next) {
         overallScore,
         riskLevel,
         recommendation,
+        explainability,
       }),
       _demo: true,
       _scenario: {

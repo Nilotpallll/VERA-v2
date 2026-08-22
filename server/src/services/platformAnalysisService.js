@@ -50,6 +50,7 @@ function checkSuspiciousKeywords(domain, pathname) {
   const hits = SUSPICIOUS_KEYWORDS.filter((kw) => combined.includes(kw));
   if (hits.length >= 2) {
     return {
+      reasonCode:        'PLATFORM_KEYWORD_CLUSTER',
       category:          'PLATFORM',
       severity:          'HIGH',
       title:             'Multiple investment-related keywords in URL',
@@ -59,6 +60,7 @@ function checkSuspiciousKeywords(domain, pathname) {
   }
   if (hits.length === 1) {
     return {
+      reasonCode:        'PLATFORM_KEYWORD_SINGLE',
       category:          'PLATFORM',
       severity:          'MEDIUM',
       title:             'Investment-related keyword in URL',
@@ -75,6 +77,7 @@ function checkSuspiciousTLD(hostname) {
   const hit = SUSPICIOUS_TLDS.find((t) => lower.endsWith(t));
   if (hit) {
     return {
+      reasonCode:        'PLATFORM_SUSPICIOUS_TLD',
       category:          'PLATFORM',
       severity:          'HIGH',
       title:             `Suspicious top-level domain: ${hit}`,
@@ -89,6 +92,7 @@ function checkExcessiveHyphens(domain) {
   const hyphens = (domain.match(/-/g) || []).length;
   if (hyphens >= 3) {
     return {
+      reasonCode:        'PLATFORM_EXCESSIVE_HYPHENS',
       category:          'PLATFORM',
       severity:          'MEDIUM',
       title:             'Excessive hyphens in domain name',
@@ -98,6 +102,7 @@ function checkExcessiveHyphens(domain) {
   }
   if (hyphens === 2) {
     return {
+      reasonCode:        'PLATFORM_MULTIPLE_HYPHENS',
       category:          'PLATFORM',
       severity:          'LOW',
       title:             'Multiple hyphens in domain name',
@@ -113,6 +118,7 @@ function checkDomainLength(domain) {
   const bare = domain.replace(/\.[^.]+$/, '');
   if (bare.length > 25) {
     return {
+      reasonCode:        'PLATFORM_LONG_DOMAIN',
       category:          'PLATFORM',
       severity:          'MEDIUM',
       title:             'Unusually long domain name',
@@ -139,6 +145,7 @@ function checkCompanyMismatch(domain, claimedCompany) {
 
   if (!domainLower.includes(overlap)) {
     return {
+      reasonCode:        'PLATFORM_COMPANY_MISMATCH',
       category:          'PLATFORM',
       severity:          'HIGH',
       title:             'Company name / domain mismatch',
@@ -153,6 +160,7 @@ function checkNumericSubdomain(hostname) {
   // e.g.  123456.profit-invest.xyz
   if (/^\d+\./.test(hostname)) {
     return {
+      reasonCode:        'PLATFORM_NUMERIC_SUBDOMAIN',
       category:          'PLATFORM',
       severity:          'MEDIUM',
       title:             'Numeric subdomain detected',
